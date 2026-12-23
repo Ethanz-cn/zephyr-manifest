@@ -1,0 +1,23 @@
+# Central manifest repository: pins the versions (Zephyr + modules) for the
+# whole workspace. Single entry point for local and CI:
+#   west init -m <this-repo-url> && west update
+# Bump versions only here.
+manifest:
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  defaults:
+    remote: zephyrproject-rtos
+
+  projects:
+    # Full Zephyr tree with ALL modules declared in zephyr's own west.yml.
+    # Modules in filtered groups (babblesim/optional/testing) stay excluded,
+    # as in a default `west init -m zephyr` workspace.
+    - name: zephyr
+      revision: v4.5.1
+      path: zephyr
+      import: true
+
+  self:
+    path: manifest
